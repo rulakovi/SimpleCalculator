@@ -36,6 +36,8 @@
             resultLabel = new Label();
             result = new Label();
             title = new Label();
+            MultiplyButton = new Button();
+            DivideButton = new Button();
             SuspendLayout();
             // 
             // label1
@@ -106,11 +108,33 @@
             title.TabIndex = 7;
             title.Text = "Simple Calculator";
             // 
+            // MultiplyButton
+            // 
+            MultiplyButton.Location = new Point(353, 323);
+            MultiplyButton.Name = "MultiplyButton";
+            MultiplyButton.Size = new Size(127, 77);
+            MultiplyButton.TabIndex = 8;
+            MultiplyButton.Text = "Multiply(x)";
+            MultiplyButton.UseVisualStyleBackColor = true;
+            MultiplyButton.Click += MultiplyButton_Click;
+            // 
+            // DivideButton
+            // 
+            DivideButton.Location = new Point(519, 323);
+            DivideButton.Name = "DivideButton";
+            DivideButton.Size = new Size(127, 77);
+            DivideButton.TabIndex = 9;
+            DivideButton.Text = "Divide(/)";
+            DivideButton.UseVisualStyleBackColor = true;
+            DivideButton.Click += DivideButton_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(DivideButton);
+            Controls.Add(MultiplyButton);
             Controls.Add(title);
             Controls.Add(result);
             Controls.Add(resultLabel);
@@ -136,5 +160,7 @@
         private Label resultLabel;
         private Label result;
         private Label title;
+        private Button MultiplyButton;
+        private Button DivideButton;
     }
 }

@@ -68,5 +68,72 @@ namespace SimpleCalculator
                 resultLabel.Text = "Result:";
             }
         }
+
+        //Multiply button
+        private void MultiplyButton_Click(object sender, EventArgs e)
+        {
+            // Validate and convert inputs
+            if (double.TryParse(num1.Text, out double number1) &&
+                double.TryParse(num2.Text, out double number2))
+            {
+                // Calculate multiplication
+                double result = number1 * number2;
+
+                // Display result
+                resultLabel.Text = "Result: " + result;
+            }
+            else
+            {
+                MessageBox.Show(
+                    "Please enter valid numbers in both fields.",
+                    "Invalid Input",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
+                resultLabel.Text = "Result:";
+            }
+        }
+
+        //Divide button
+        private void DivideButton_Click(object sender, EventArgs e)
+        {
+            // Validate and convert inputs
+            if (double.TryParse(num1.Text, out double number1) &&
+                double.TryParse(num2.Text, out double number2))
+            {
+                // Check for division by zero
+                if (number2 == 0)
+                {
+                    MessageBox.Show(
+                        "Cannot divide by zero.",
+                        "Division Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning
+                    );
+
+                    resultLabel.Text = "Result:";
+                }
+                else
+                {
+                    // Calculate division
+                    double result = number1 / number2;
+
+                    // Display result
+                    resultLabel.Text = "Result: " + result;
+                }
+            }
+            else
+            {
+                MessageBox.Show(
+                    "Please enter valid numbers in both fields.",
+                    "Invalid Input",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
+                resultLabel.Text = "Result:";
+            }
+        }
     }
 }
