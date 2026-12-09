@@ -7,7 +7,16 @@ namespace SimpleCalculator
         public Form1()
         {
             InitializeComponent();
+
+            //Help.txt
+            string path = System.IO.Path.Combine(
+            AppContext.BaseDirectory, "Help.txt");
+            if (System.IO.File.Exists(path))
+                MessageBox.Show(System.IO.File.ReadAllText(path));
+            else
+                MessageBox.Show("Help.txt is missing.");
         }
+
 
         //inputs = TextBox num1 & Textbox num2
         //result / messages sent through Label resultLabel
